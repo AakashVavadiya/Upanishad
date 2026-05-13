@@ -1,0 +1,104 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 50 40% 98%; /* Light yellow-ish cream */
+    --foreground: 20 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 20% 10%;
+    --primary: 48 96% 48%; /* Vibrant Yellow */
+    --primary-foreground: 20 20% 10%;
+    --secondary: 48 96% 95%;
+    --secondary-foreground: 48 96% 20%;
+    --muted: 50 10% 90%;
+    --muted-foreground: 20 10% 40%;
+    --accent: 48 96% 48%;
+    --accent-foreground: 20 20% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 50 20% 90%;
+    --input: 50 20% 90%;
+    --ring: 48 96% 48%;
+    --radius: 0.75rem;
+    --sidebar-background: 0 0% 5%; /* Dark sidebar for contrast */
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 48 96% 48%;
+    --sidebar-primary-foreground: 20 20% 10%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 10%;
+    --sidebar-ring: 48 96% 48%;
+  }
+
+  .dark {
+    --background: 20 20% 5%;
+    --foreground: 50 40% 98%;
+    --card: 20 20% 8%;
+    --card-foreground: 50 40% 98%;
+    --popover: 20 20% 8%;
+    --popover-foreground: 50 40% 98%;
+    --primary: 48 96% 48%;
+    --primary-foreground: 20 20% 10%;
+    --secondary: 20 20% 15%;
+    --secondary-foreground: 50 40% 98%;
+    --muted: 20 20% 15%;
+    --muted-foreground: 50 10% 65%;
+    --accent: 48 96% 48%;
+    --accent-foreground: 20 20% 5%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 50 40% 98%;
+    --border: 20 20% 15%;
+    --input: 20 20% 15%;
+    --ring: 48 96% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background-color: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .max-w-7xl {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .shadow-sm, .shadow-md, .shadow-lg, .shadow-2xl {
+    box-shadow: none !important;
+    border: 1px solid #e5e7eb !important;
+  }
+  .rounded-lg, .rounded-xl, .rounded-3xl {
+    border-radius: 0.25rem !important;
+  }
+  /* Ensure charts and badges show colors */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
